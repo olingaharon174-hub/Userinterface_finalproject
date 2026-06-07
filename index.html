@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gganda Restaurant - Nansana's Finest Delicacies</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <i class="fas fa-utensils"></i> Gganda <span>Restaurant</span>
+        </div>
+        <nav class="nav-links">
+            <a href="#home" class="active">Home</a>
+            <a href="#menu">Menu</a>
+            <a href="#orders" id="track-nav-link" class="hidden">Track Order</a>
+        </nav>
+        <div class="nav-actions">
+            <span id="user-welcome" class="user-welcome hidden">Hi, <strong id="username-display">User</strong></span>
+            
+            <div class="cart-icon" onclick="toggleCart()">
+                <i class="fas fa-shopping-basket"></i>
+                <span class="badge" id="cart-count">0</span>
+            </div>
+            <button class="btn-auth" id="auth-btn" onclick="openAuthModal('login')">Login</button>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Taste the Authentic Flavors of <br><span>Nansana, Wakiso</span></h1>
+            <p>Hot, fresh, and traditional local meals delivered right to your doorstep within Gganda, Nabweru, and Nansana town.</p>
+            <a href="#menu" class="btn-primary">Explore Menu <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </section>
+
+    <main class="container">
+        
+        <section id="menu" class="menu-section">
+            <h2 class="section-title">Our Culinary Menu</h2>
+            <div class="menu-grid" id="menu-container">
+            </div>
+        </section>
+
+        <section id="orders" class="orders-section hidden">
+            <h2 class="section-title">Live Order Tracker</h2>
+            <div class="tracker-card">
+                <div class="tracker-header">
+                    <div>
+                        <h3>Order Reference #----</h3>
+                        <p>Estimated Delivery: <strong>20 - 35 Mins</strong></p>
+                    </div>
+                    <span class="status-tag processing" id="tracker-status">Order Confirmed</span>
+                </div>
+                
+                <div class="progress-track">
+                    <div class="step active" id="step-1"><i class="fas fa-check-circle"></i><p>Confirmed</p></div>
+                    <div class="step" id="step-2"><i class="fas fa-fire"></i><p>Cooking</p></div>
+                    <div class="step" id="step-3"><i class="fas fa-motorcycle"></i><p>On The Way</p></div>
+                    <div class="step" id="step-4"><i class="fas fa-home"></i><p>Delivered</p></div>
+                </div>
+
+                <div class="delivery-info">
+                    <p><i class="fas fa-map-marker-alt"></i> <strong>Delivery Address:</strong> Gganda Road Close, Nansana Wakiso</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="cart-drawer" class="cart-drawer">
+        <div class="cart-header">
+            <h3>Your Food Basket</h3>
+            <i class="fas fa-times close-btn" onclick="toggleCart()"></i>
+        </div>
+        <div class="cart-items" id="cart-items-container">
+            <p class="empty-msg">Your basket is currently empty.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="total-row"><span>Subtotal:</span><span id="cart-total">UGX 0</span></div>
+            <button class="btn-checkout" onclick="checkout()">Place Order</button>
+        </div>
+    </div>
+
+    <div id="auth-modal" class="modal">
+        <div class="modal-content">
+            <i class="fas fa-times modal-close" onclick="closeAuthModal()"></i>
+            
+            <div id="login-view">
+                <h3>Sign In to Gganda</h3>
+                <form onsubmit="handleLogin(event)">
+                    <div class="input-group">
+                        <label><i class="fas fa-user"></i> Username</label>
+                        <input type="text" id="login-username" required placeholder="Enter username">
+                    </div>
+                    <div class="input-group">
+                        <label><i class="fas fa-lock"></i> Password</label>
+                        <input type="password" id="login-password" required placeholder="••••••••">
+                    </div>
+                    <button type="submit" class="btn-primary w-100">Access Account</button>
+                </form>
+                <p class="auth-toggle-text">New to Gganda? <a href="javascript:void(0)" onclick="switchAuthView('register')">Create an account here</a></p>
+            </div>
+
+            <div id="register-view" class="hidden">
+                <h3>Register New Account</h3>
+                <form onsubmit="handleRegister(event)">
+                    <div class="input-group">
+                        <label><i class="fas fa-user-plus"></i> Desired Username</label>
+                        <input type="text" id="reg-username" required placeholder="Choose a unique username">
+                    </div>
+                    <div class="input-group">
+                        <label><i class="fas fa-envelope"></i> Email Address</label>
+                        <input type="email" id="reg-email" required placeholder="name@domain.com">
+                    </div>
+                    <div class="input-group">
+                        <label><i class="fas fa-lock"></i> Account Password</label>
+                        <input type="password" id="reg-password" required placeholder="Minimum 6 characters">
+                    </div>
+                    <button type="submit" class="btn-primary w-100">Sign Up</button>
+                </form>
+                <p class="auth-toggle-text">Already registered? <a href="javascript:void(0)" onclick="switchAuthView('login')">Login here</a></p>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast">Item added successfully!</div>
+
+    <footer>
+        <p>&copy; 2026 Gganda Restaurant - Nansana, Wakiso. Standard Online Food Ordering Hub.</p>
+    </footer>
+
+    <script src="connector.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
